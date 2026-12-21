@@ -5,28 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0F4C3A">
   <meta name="mobile-web-app-capable" content="yes">
-  <title>Kas DKM Al-Falah</title>
+  <title>Kas Masjid</title>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
   <style>
     :root { --h:#0F4C3A; --e:#C9A227; --bg:#F3F7F5; --m:#B42318; }
     * { box-sizing:border-box; }
     body { margin:0; background:var(--bg); color:#16221E; font:18px/1.5 'Atkinson Hyperlegible',Arial,sans-serif; }
-    main { max-width:480px; margin:auto; padding:0 16px 110px; }
-    header { background:var(--h); color:#fff; margin:0 -16px 16px; padding:28px 20px 40px; border-radius:0 0 50% 50%/0 0 36px 36px; text-align:center; border-bottom:5px solid var(--e); }
-    header b { display:block; font-size:40px; }
-    input, select, button { font:inherit; width:100%; padding:14px; border-radius:12px; border:2px solid #C9D5CF; background:#fff; color:inherit; }
+    main { max-width:520px; margin:auto; padding:0 16px 115px; }
+    header { background:var(--h); color:#fff; margin:0 -16px 16px; padding:26px 20px 38px; border-radius:0 0 50% 50%/0 0 36px 36px; text-align:center; border-bottom:5px solid var(--e); }
+    header b { display:block; font-size:38px; }
+    input, select, button { font:inherit; width:100%; padding:13px; border-radius:12px; border:2px solid #C9D5CF; background:#fff; color:inherit; }
     button { background:var(--h); border-color:var(--h); color:#fff; font-weight:700; cursor:pointer; }
     button:disabled { opacity:.5; }
-    label { display:block; margin:14px 0 4px; font-weight:700; }
-    .row { display:flex; gap:8px; }
-    .row button { background:#fff; color:var(--h); }
+    label { display:block; margin:12px 0 4px; font-weight:700; }
+    .row { display:flex; gap:8px; flex-wrap:wrap; }
+    .row button { flex:1; min-width:72px; background:#fff; color:var(--h); }
     .row button.on { background:var(--h); color:#fff; }
     .item { display:flex; justify-content:space-between; gap:12px; padding:12px 0; border-bottom:1px solid #D5E0DB; }
     .item small { display:block; color:#53645D; }
     .minus { color:var(--m); font-weight:700; }
+    .warn { background:#FEF3F2; border:1px solid #FDA29B; color:var(--m); padding:10px 12px; border-radius:12px; margin:12px 0; font-size:15px; }
+    .actions { display:flex; gap:6px; justify-content:flex-end; margin-top:6px; }
+    .mini { width:auto; padding:4px 10px; font-size:14px; }
+    .del { background:#fff; color:var(--m); border-color:var(--m); }
+    .edit { background:#fff; color:var(--h); border-color:var(--h); }
     nav { position:fixed; bottom:0; left:0; right:0; background:#fff; padding:10px; border-top:1px solid #C9D5CF; }
-    nav .row { max-width:480px; margin:auto; }
-    .del { width:auto; padding:4px 10px; background:#fff; color:var(--m); border-color:var(--m); font-size:15px; }
+    nav .row { max-width:520px; margin:auto; }
     #pesan { position:fixed; top:12px; left:16px; right:16px; background:#16221E; color:#fff; padding:14px; border-radius:12px; text-align:center; z-index:9; }
     [hidden] { display:none!important; }
   </style>
@@ -36,13 +40,15 @@
   <main id="app"></main>
   <nav id="nav" hidden><div class="row"></div></nav>
   <script>
-    // Pastikan URL lengkap berakhiran /exec dari menu Deploy > Manage deployments
     const API_URL = 'https://script.google.com/macros/s/AKfycbx4GD5MMPkbnoS1FgHBDKi16ZjCrlQgrh8cqS5z4ksZrEehnhLvM3YT8t5lrzp3WvxM/exec';
 
     let pin = '', D = null, tab = 'Beranda', jenis = 'Masuk', cara = 'Tunai', idBaru = Date.now();
+    let filterJenis = 'Semua', cari = '', editTarget = null;
+
     const $ = id => document.getElementById(id);
-    const rp = n => (n < 0 ? '-' : '') + 'Rp ' + Math.abs(n).toLocaleString('id-ID');
-    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+    const rp = n => (n < 0 ? '-' : '') + 'Rp ' + Math.abs(Number(n) || 0).toLocaleString('id-ID');
+    const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+
     function pesan(t) {
       const p = $('pesan');
       p.textContent = t;
@@ -58,6 +64,7 @@
         const r = await res.json();
         if (!r.ok) throw new Error(r.error);
         D = r.data;
+        document.title = D.masjid || 'Kas Masjid';
         return true;
       } catch (e) {
         pesan(e.message === 'Failed to fetch' ? 'Tidak tersambung. Cek internet / URL /exec.' : e.message);
@@ -68,10 +75,9 @@
     }
 
     function kunci() {
-      pin = '';
-      D = null;
+      pin = ''; D = null; editTarget = null;
       $('nav').hidden = true;
-      $('app').innerHTML = '<header>Kas DKM Al-Falah<b>Kp. Sukamanah</b></header><label for="p">Masukkan PIN</label><input id="p" type="password" inputmode="numeric"><br><br><button id="m">Buka</button>';
+      $('app').innerHTML = '<header>Kas Masjid<b>Masuk PIN</b></header><label for="p">Masukkan PIN</label><input id="p" type="password" inputmode="numeric"><br><br><button id="m">Buka</button>';
       const masuk = async () => {
         pin = $('p').value.trim();
         if (!pin) return pesan('Masukkan PIN dulu.');
@@ -82,12 +88,13 @@
     }
 
     function tampil() {
-      const menu = D.role === 'bendahara' ? ['Beranda', 'Catat', 'Riwayat', 'Kunci'] : ['Beranda', 'Kunci'];
+      const menu = D.role === 'bendahara' ? ['Beranda', 'Catat', 'Riwayat', 'Kunci'] : ['Beranda', 'Riwayat', 'Kunci'];
       $('nav').hidden = false;
       $('nav').firstChild.innerHTML = menu.map(m => `<button class="${m === tab ? 'on' : ''}">${m}</button>`).join('');
       [...$('nav').firstChild.children].forEach(b => {
         b.onclick = () => {
           if (b.textContent === 'Kunci') return kunci();
+          if (b.textContent !== 'Catat') editTarget = null;
           tab = b.textContent;
           tampil();
         };
@@ -97,54 +104,164 @@
     }
 
     function Beranda() {
-      const judul = esc(D.masjid || 'Kas DKM Al-Falah');
-      $('app').innerHTML = `<header>${judul}<b>${rp(D.total)}</b>Tunai ${rp(D.tunai)}<br>Bank ${rp(D.bank)}</header>
+      const warnHtml = (D.peringatan && D.peringatan.length)
+        ? `<div class="warn">Peringatan: ${esc(D.peringatan.join(', '))}</div>`
+        : '';
+      $('app').innerHTML = `<header>${esc(D.masjid)}<b>${rp(D.total)}</b>Tunai ${rp(D.tunai)}<br>Bank ${rp(D.bank)}</header>
+        ${warnHtml}
         <div class="item"><span>Masuk bulan ini</span><b>${rp(D.masuk)}</b></div>
         <div class="item"><span>Keluar bulan ini</span><b>${rp(D.keluar)}</b></div>
-        <h3>Pos dana</h3>${D.pos.map(p => `<div class="item"><span>${esc(p.nama)}</span><b class="${p.saldo < 0 ? 'minus' : ''}">${rp(p.saldo)}</b></div>`).join('')}
+        <h3>Pos dana</h3>${(D.pos || []).map(p => `<div class="item"><span>${esc(p.nama)}</span><b class="${p.saldo < 0 ? 'minus' : ''}">${rp(p.saldo)}</b></div>`).join('')}
         <br><button id="wa">Bagikan ke WhatsApp</button><br><br><button id="u">Muat ulang</button>`;
       $('u').onclick = async () => { if (await api('data')) tampil(); };
       $('wa').onclick = () => {
-        const t = `*LAPORAN ${D.masjid || 'KAS MASJID'}*\nPer ${new Date().toLocaleDateString('id-ID', { dateStyle: 'long' })}\n\nMasuk bulan ini: ${rp(D.masuk)}\nKeluar bulan ini: ${rp(D.keluar)}\n*Saldo: ${rp(D.total)}*\n\n${D.pos.map(p => '- ' + p.nama + ': ' + rp(p.saldo)).join('\n')}`;
+        const t = `*LAPORAN ${D.masjid}*\nPer ${new Date().toLocaleDateString('id-ID', { dateStyle: 'long' })}\n\nMasuk bulan ini: ${rp(D.masuk)}\nKeluar bulan ini: ${rp(D.keluar)}\n*Saldo: ${rp(D.total)}*\n\n${(D.pos || []).map(p => '- ' + p.nama + ': ' + rp(p.saldo)).join('\n')}`;
         open('https://wa.me/?text=' + encodeURIComponent(t));
       };
     }
 
     function Catat() {
+      if (D.role !== 'bendahara') { tab = 'Beranda'; return tampil(); }
       const n = new Date(), hari = new Date(n - n.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
-      const list = D.kategori.filter(k => jenis === 'Pindah' ? ['Setor', 'Tarik'].includes(k.jenis) : k.jenis === jenis);
-      const tombol = (arr, v, a) => `<div class="row">${arr.map(x => `<button data-${a}="${x}" class="${x === v ? 'on' : ''}">${x}</button>`).join('')}</div>`;
-      $('app').innerHTML = `<h2>Catat transaksi</h2>${tombol(['Masuk', 'Keluar', 'Pindah'], jenis, 'j')}
-        <label for="k">Kategori</label><select id="k">${list.map(k => `<option>${esc(k.nama)}</option>`).join('')}</select>
-        <label for="j">Jumlah (Rp)</label><input id="j" inputmode="numeric" placeholder="0">
-        <label>Uangnya</label>${tombol(['Tunai', 'Bank'], cara, 'c')}
-        <label for="t">Tanggal</label><input id="t" type="date" value="${hari}">
-        <label for="x">Keterangan</label><input id="x" maxlength="100"><br><br><button id="s">Simpan</button>`;
+      const isEdit = Boolean(editTarget);
+      const listKat = (D.kategori || []).map(k => k.nama);
+      const tombol = (arr, v, a) => `<div class="row">${arr.map(x => `<button type="button" data-${a}="${x}" class="${x === v ? 'on' : ''}">${x}</button>`).join('')}</div>`;
+
+      const valKat = isEdit ? editTarget.kategori : '';
+      const valJml = isEdit ? Number(editTarget.jumlah).toLocaleString('id-ID') : '';
+      const valTgl = isEdit ? editTarget.tanggal : hari;
+      const valKet = isEdit ? editTarget.ket : '';
+      const valPos = isEdit ? (editTarget.pos || '') : '';
+      const jenisAktif = isEdit ? (['Setor', 'Tarik'].includes(editTarget.jenis) ? 'Pindah' : editTarget.jenis) : jenis;
+      const caraAktif = isEdit ? editTarget.cara : cara;
+
+      $('app').innerHTML = `<h2>${isEdit ? 'Edit transaksi' : 'Catat transaksi'}</h2>
+        ${tombol(['Masuk', 'Keluar', 'Pindah'], jenisAktif, 'j')}
+        <label for="k">Kategori (bebas ketik/pilih)</label>
+        <input id="k" list="daftar-kat" value="${esc(valKat)}" placeholder="Misal: Infaq Jumat, Listrik, Setor Kas">
+        <datalist id="daftar-kat">${listKat.map(x => `<option value="${esc(x)}">`).join('')}</datalist>
+        <label for="pos">Pos dana (opsional)</label>
+        <select id="pos"><option value="">-- Otomatis / Tanpa pos --</option>${(D.pos || []).map(p => `<option value="${esc(p.nama)}" ${p.nama === valPos ? 'selected' : ''}>${esc(p.nama)}</option>`).join('')}</select>
+        <label for="j">Jumlah (Rp)</label>
+        <input id="j" inputmode="numeric" value="${esc(valJml)}" placeholder="0">
+        <label>Uangnya</label>${tombol(['Tunai', 'Bank'], caraAktif, 'c')}
+        <label for="t">Tanggal</label><input id="t" type="date" value="${esc(valTgl)}">
+        <label for="x">Keterangan</label><input id="x" maxlength="100" value="${esc(valKet)}">
+        <br><br><button id="s">${isEdit ? 'Simpan perubahan' : 'Simpan'}</button>
+        ${isEdit ? '<br><br><button type="button" id="batal" class="del">Batal edit</button>' : ''}`;
+
       $('j').oninput = e => {
         const v = e.target.value.replace(/\D/g, '');
         e.target.value = v ? Number(v).toLocaleString('id-ID') : '';
       };
-      document.querySelectorAll('[data-j]').forEach(b => { b.onclick = () => { jenis = b.dataset.j; Catat(); }; });
+
+      let curJenis = jenisAktif, curCara = caraAktif;
+      document.querySelectorAll('[data-j]').forEach(b => {
+        b.onclick = () => {
+          curJenis = b.dataset.j;
+          if (!isEdit) jenis = curJenis;
+          document.querySelectorAll('[data-j]').forEach(x => x.classList.toggle('on', x === b));
+        };
+      });
       document.querySelectorAll('[data-c]').forEach(b => {
         b.onclick = () => {
-          cara = b.dataset.c;
+          curCara = b.dataset.c;
+          if (!isEdit) cara = curCara;
           document.querySelectorAll('[data-c]').forEach(x => x.classList.toggle('on', x === b));
         };
       });
+
+      if (isEdit) {
+        $('batal').onclick = () => { editTarget = null; tab = 'Riwayat'; tampil(); };
+      }
+
       $('s').onclick = async () => {
-        const d = { id: idBaru, kategori: $('k').value, jumlah: Number($('j').value.replace(/\D/g, '')), cara, tanggal: $('t').value, ket: $('x').value };
-        if (!d.jumlah) return pesan('Isi jumlahnya dulu.');
-        if (!confirm(`Simpan ${d.kategori}\n${rp(d.jumlah)} (${cara})?`)) return;
-        if (await api('tambah', d)) { idBaru = Date.now(); tab = 'Beranda'; tampil(); pesan('Tersimpan ✔'); }
+        const kat = $('k').value.trim();
+        const jumlah = Number($('j').value.replace(/\D/g, ''));
+        const tanggal = $('t').value;
+        const ket = $('x').value;
+        const pos = $('pos').value;
+        const jenisKirim = curJenis === 'Pindah' ? (curCara === 'Bank' ? 'Setor' : 'Tarik') : curJenis;
+
+        if (!kat) return pesan('Isi kategorinya dulu.');
+        if (!jumlah) return pesan('Isi jumlahnya dulu.');
+        if (!confirm(`${isEdit ? 'Update' : 'Simpan'} ${kat}\n${rp(jumlah)} (${curCara})?`)) return;
+
+        const ok = isEdit
+          ? await api('edit', { baris: editTarget.baris, kategori: kat, jenis: jenisKirim, pos, jumlah, cara: curCara, tanggal, ket })
+          : await api('tambah', { id: idBaru, kategori: kat, jenis: jenisKirim, pos, jumlah, cara: curCara, tanggal, ket });
+
+        if (ok) {
+          idBaru = Date.now();
+          editTarget = null;
+          tab = 'Riwayat';
+          tampil();
+          pesan(isEdit ? 'Diperbarui ✔' : 'Tersimpan ✔');
+        }
       };
     }
 
     function Riwayat() {
-      $('app').innerHTML = '<h2>20 transaksi terakhir</h2>' + (D.riwayat.map((r, i) => `<div class="item"><span>${esc(r.kategori)}<small>${r.tanggal.split('-').reverse().join('/')}, ${r.cara} ${esc(r.ket)}</small></span><span style="text-align:right"><b class="${r.jenis === 'Keluar' ? 'minus' : ''}">${rp(r.jumlah)}</b><br><button class="del" data-i="${i}">Hapus</button></span></div>`).join('') || '<p>Belum ada transaksi. Mulai dari menu Catat.</p>');
-      document.querySelectorAll('.del').forEach(b => {
+      const fList = ['Semua', 'Masuk', 'Keluar', 'Pindah'];
+      const rows = (D.riwayat || []).filter(r => {
+        const cocokJenis = filterJenis === 'Semua'
+          || (filterJenis === 'Pindah' ? ['Setor', 'Tarik'].includes(r.jenis) : r.jenis === filterJenis);
+        const q = cari.toLowerCase();
+        const cocokCari = !q || `${r.kategori} ${r.ket} ${r.cara} ${r.tanggal}`.toLowerCase().includes(q);
+        return cocokJenis && cocokCari;
+      });
+
+      $('app').innerHTML = `<h2>Riwayat transaksi (${rows.length})</h2>
+        <div class="row">${fList.map(f => `<button type="button" data-f="${f}" class="${f === filterJenis ? 'on' : ''}">${f}</button>`).join('')}</div>
+        <label for="cari">Cari kategori / keterangan</label>
+        <input id="cari" value="${esc(cari)}" placeholder="Ketik kata kunci...">
+        <br><br><button type="button" id="csv">Unduh CSV</button><br><br>` +
+        (rows.map(r => {
+          const aksi = D.role === 'bendahara'
+            ? `<div class="actions"><button type="button" class="mini edit" data-edit="${r.baris}">Edit</button><button type="button" class="mini del" data-del="${r.baris}">Hapus</button></div>`
+            : '';
+          return `<div class="item">
+            <span>${esc(r.kategori)}<small>${r.tanggal.split('-').reverse().join('/')}, ${esc(r.cara)} • ${esc(r.jenis)} ${esc(r.ket)}</small></span>
+            <span style="text-align:right"><b class="${r.jenis === 'Keluar' ? 'minus' : ''}">${rp(r.jumlah)}</b>${aksi}</span>
+          </div>`;
+        }).join('') || '<p>Tidak ada transaksi yang cocok.</p>');
+
+      document.querySelectorAll('[data-f]').forEach(b => {
+        b.onclick = () => { filterJenis = b.dataset.f; Riwayat(); };
+      });
+      $('cari').oninput = e => { cari = e.target.value; Riwayat(); };
+
+      $('csv').onclick = () => {
+        const header = ['Tanggal', 'Jenis', 'Kategori', 'Pos', 'Cara', 'Jumlah', 'Keterangan'];
+        const lines = [header.join(',')].concat(rows.map(r =>
+          [r.tanggal, r.jenis, r.kategori, r.pos, r.cara, r.jumlah, r.ket]
+            .map(v => '"' + String(v || '').replace(/"/g, '""') + '"').join(',')
+        ));
+        const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `kas-${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+      };
+
+      document.querySelectorAll('[data-edit]').forEach(b => {
+        b.onclick = () => {
+          const target = (D.riwayat || []).find(x => x.baris === Number(b.dataset.edit));
+          if (!target) return;
+          editTarget = { ...target };
+          tab = 'Catat';
+          tampil();
+        };
+      });
+
+      document.querySelectorAll('[data-del]').forEach(b => {
         b.onclick = async () => {
-          const r = D.riwayat[b.dataset.i];
-          if (confirm(`Hapus ${r.kategori} ${rp(r.jumlah)}?`) && await api('hapus', r)) { tampil(); pesan('Terhapus'); }
+          const r = (D.riwayat || []).find(x => x.baris === Number(b.dataset.del));
+          if (!r) return;
+          if (confirm(`Hapus ${r.kategori} ${rp(r.jumlah)}?`) && await api('hapus', r)) {
+            tampil();
+            pesan('Terhapus');
+          }
         };
       });
     }
