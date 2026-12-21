@@ -122,8 +122,8 @@
   </div>
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbx4GD5MMPkbnoS1FgHBDKi16ZjCrlQgrh8cqS5z4ksZrEehnhLvM3YT8t5lrzp3WvxM/exec';
-    const CACHE_KEY = 'kas_masjid_cache_v5';
-    const QUEUE_KEY = 'kas_masjid_queue_v5';
+    const CACHE_KEY = 'kas_masjid_cache_v6';
+    const QUEUE_KEY = 'kas_masjid_queue_v6';
     let pin = '', D = null, tab = 'Beranda', jenis = 'Masuk', cara = 'Tunai', idBaru = Date.now();
     let filterJenis = 'Semua', cari = '', editTarget = null, syncing = false, flushing = false;
     let currentBlob = null, currentFilename = 'laporan-kas.png';
@@ -170,26 +170,19 @@
           if (!r.ok) throw new Error(r.error || 'Gagal sinkron');
           D = r.data; saveCache(); q.shift(); setQueue(getQueue().filter(x => x.id !== head.id));
         }
-        pesan('Semua catatan tersinkron ke Sheet');
-      } catch (_) { pesan('Masih ada antrean menunggu koneksi.'); }
-      finally { flushing = false; syncing = false; if (D && (tab === 'Beranda' || tab === 'Riwayat')) tampil(); }
+        pesan('Sinkron penuh dengan Sheet ✔');
+      } catch (e) { pesan(e.message || 'Masih ada antrean menunggu koneksi.'); }
+      finally { flushing = false; syncing = false; if (D) tampil(); }
     }
     function kunci() {
       pin = ''; D = null; editTarget = null; $('nav').hidden = true;
       $('app').innerHTML = `<div class="view"><header><div class="sub">Catatan Keuangan</div><b>Kas Masjid</b></header><div class="card" style="max-width:460px;margin:16px auto"><label for="p">Kode Masuk (PIN)</label><input id="p" type="password" inputmode="numeric" placeholder="Ketik kode masuk"><br><br><button id="m">Buka Buku Kas</button><span class="hint">Data divalidasi langsung dengan buku sheet masjid.</span></div></div>`;
       const masuk = async () => {
         const val = $('p').value.trim(); if (!val) return pesan('Ketik kode masuk dulu.');
-        pin = val; const cached = loadCacheForPin(pin);
-        if (cached) {
-          D = cached; tab = 'Beranda'; tampil();
-          const ok = await api('data', {}, true);
-          if (!ok) { clearCache(); kunci(); pesan('Kode masuk salah atau koneksi terputus.'); return; }
-          tampil(); flushQueue();
-        } else {
-          $('m').textContent = 'Membuka...'; $('m').disabled = true;
-          if (await api('data')) { tab = 'Beranda'; tampil(); flushQueue(); }
-          else { pin = ''; $('m').textContent = 'Buka Buku Kas'; $('m').disabled = false; }
-        }
+        pin = val;
+        $('m').textContent = 'Menyinkronkan...'; $('m').disabled = true;
+        if (await api('data')) { tab = 'Beranda'; tampil(); flushQueue(); }
+        else { clearCache(); pin = ''; $('m').textContent = 'Buka Buku Kas'; $('m').disabled = false; }
       };
       $('m').onclick = masuk; $('p').onkeydown = e => { if (e.key === 'Enter') masuk(); };
     }
@@ -240,14 +233,6 @@
         const action = isEdit ? 'edit' : 'tambah';
         const payload = isEdit ? { baris: editTarget.baris, kategori: kat, jenis: jenisKirim, pos, jumlah, cara: curCara, tanggal, ket } : { id: idBaru, kategori: kat, jenis: jenisKirim, pos, jumlah, cara: curCara, tanggal, ket };
         const q = getQueue(); q.push({ id: Date.now() + '-' + Math.random(), pinHash: hashPin(pin), action, extra: payload }); setQueue(q);
-        if (!isEdit) {
-          D.riwayat = [{ baris: Date.now(), tanggal, kategori: kat, jumlah, jenis: jenisKirim, pos, cara: curCara, ket }, ...(D.riwayat || [])];
-          if (jenisKirim === 'Setor') { D.tunai -= jumlah; D.bank += jumlah; }
-          else if (jenisKirim === 'Tarik') { D.tunai += jumlah; D.bank -= jumlah; }
-          else if (jenisKirim === 'Masuk') { D.total += jumlah; D.masuk += jumlah; if (curCara === 'Bank') D.bank += jumlah; else D.tunai += jumlah; }
-          else { D.total -= jumlah; D.keluar += jumlah; if (curCara === 'Bank') D.bank -= jumlah; else D.tunai -= jumlah; }
-          saveCache();
-        }
         idBaru = Date.now(); editTarget = null; tab = 'Beranda'; tampil(); await flushQueue();
       };
     }
