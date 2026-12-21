@@ -11,19 +11,19 @@
     :root { --h:#0F4C3A; --h2:#176B52; --e:#C9A227; --bg:#F2F6F4; --card:#FFFFFF; --txt:#16221E; --sub:#53645D; --m:#B42318; --ok:#067647; }
     * { box-sizing:border-box; }
     body { margin:0; background:var(--bg); color:var(--txt); font:16px/1.5 'Atkinson Hyperlegible',Arial,sans-serif; }
-    main { max-width:520px; margin:auto; padding:0 14px 100px; }
-    .view { animation:fadeSlide .26s ease; }
-    @keyframes fadeSlide { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
-    header { background:linear-gradient(135deg,var(--h),var(--h2)); color:#fff; margin:0 -14px 14px; padding:24px 18px 34px; border-radius:0 0 42% 42%/0 0 28px 28px; text-align:center; border-bottom:4px solid var(--e); box-shadow:0 6px 20px rgba(15,76,58,.18); }
+    main { max-width:720px; width:100%; margin:auto; padding:0 14px 104px; }
+    .view { animation:fadeSlide .22s ease; }
+    @keyframes fadeSlide { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+    header { background:linear-gradient(135deg,var(--h),var(--h2)); color:#fff; margin:0 -14px 14px; padding:24px 18px 34px; border-radius:0 0 36% 36%/0 0 26px 26px; text-align:center; border-bottom:4px solid var(--e); box-shadow:0 6px 18px rgba(15,76,58,.16); }
     header .sub { font-size:14px; opacity:.9; }
-    header b { display:block; font-size:34px; letter-spacing:-.5px; margin:2px 0; }
+    header b { display:block; font-size:clamp(28px,6vw,40px); letter-spacing:-.5px; margin:2px 0; }
     .card { background:var(--card); border-radius:16px; padding:14px 16px; margin:12px 0; box-shadow:0 2px 10px rgba(22,34,30,.05); border:1px solid #E2EAE6; }
-    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; }
     .stat small { display:block; color:var(--sub); font-size:13px; }
     .stat b { font-size:18px; }
     .stat.in b { color:var(--ok); }
     .stat.out b { color:var(--m); }
-    input, select, button { font:inherit; width:100%; padding:12px 14px; border-radius:12px; border:1.5px solid #C9D5CF; background:#fff; color:inherit; transition:transform .12s ease, opacity .15s ease, background .15s ease; }
+    input, select, button { font:inherit; width:100%; padding:12px 14px; border-radius:12px; border:1.5px solid #C9D5CF; background:#fff; color:inherit; transition:transform .1s ease, opacity .15s ease; }
     input:focus, select:focus { outline:none; border-color:var(--h); }
     button { background:var(--h); border-color:var(--h); color:#fff; font-weight:700; cursor:pointer; }
     button:active { transform:scale(.98); }
@@ -31,7 +31,11 @@
     button.sec { background:#fff; color:var(--h); border-color:var(--h); }
     button.gold { background:var(--e); border-color:var(--e); color:#16221E; }
     label { display:block; margin:12px 0 4px; font-weight:700; font-size:14px; }
-    .hint { display:block; font-size:13px; color:var(--sub); margin:3px 0 0; }
+    .hint { display:block; font-size:13px; color:var(--sub); margin:4px 0 0; line-height:1.4; }
+    .guide { background:#EFF6F3; border-left:4px solid var(--h); padding:8px 10px; border-radius:8px; font-size:13px; color:#234237; margin:6px 0 8px; }
+    .chips { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 8px; }
+    .chip { width:auto; padding:6px 11px; font-size:13px; border-radius:99px; background:#F2F6F4; color:var(--txt); border:1.5px solid #C9D5CF; font-weight:400; }
+    .chip.on { background:var(--h); color:#fff; border-color:var(--h); font-weight:700; }
     .row { display:flex; gap:8px; flex-wrap:wrap; }
     .row button { flex:1; min-width:68px; background:#fff; color:var(--h); padding:10px 8px; font-size:14px; }
     .row button.on { background:var(--h); color:#fff; }
@@ -41,6 +45,7 @@
     .minus { color:var(--m); font-weight:700; }
     .plus { color:var(--ok); font-weight:700; }
     .warn { background:#FEF3F2; border:1px solid #FDA29B; color:var(--m); padding:10px 12px; border-radius:12px; margin:10px 0; font-size:14px; }
+    .sync { font-size:12px; color:#fff; opacity:.85; margin-top:4px; }
     .actions { display:flex; gap:6px; justify-content:flex-end; margin-top:6px; flex-wrap:wrap; }
     .mini { width:auto; padding:4px 9px; font-size:12px; border-radius:8px; }
     .del { background:#fff; color:var(--m); border-color:var(--m); }
@@ -48,7 +53,7 @@
     h2 { margin:14px 0 8px; font-size:20px; }
     h3 { margin:0 0 8px; font-size:16px; }
     nav { position:fixed; bottom:0; left:0; right:0; background:#fff; padding:8px 8px 10px; border-top:1px solid #D5E0DB; box-shadow:0 -4px 14px rgba(0,0,0,.05); z-index:5; }
-    nav .row { max-width:520px; margin:auto; gap:6px; flex-wrap:nowrap; }
+    nav .row { max-width:720px; margin:auto; gap:6px; flex-wrap:nowrap; }
     nav button { padding:8px 4px; font-size:12px; border-radius:10px; border-color:transparent; background:#F2F6F4; color:var(--txt); }
     nav button.on { background:var(--h); color:#fff; }
     #pesan { position:fixed; top:12px; left:14px; right:14px; background:#16221E; color:#fff; padding:12px 14px; border-radius:12px; text-align:center; z-index:20; font-size:14px; box-shadow:0 6px 20px rgba(0,0,0,.22); }
@@ -77,10 +82,10 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbx4GD5MMPkbnoS1FgHBDKi16ZjCrlQgrh8cqS5z4ksZrEehnhLvM3YT8t5lrzp3WvxM/exec';
-    const CACHE_KEY = 'kas_masjid_cache_v2';
+    const CACHE_KEY = 'kas_masjid_cache_v3';
 
     let pin = '', D = null, tab = 'Beranda', jenis = 'Masuk', cara = 'Tunai', idBaru = Date.now();
-    let filterJenis = 'Semua', cari = '', editTarget = null;
+    let filterJenis = 'Semua', cari = '', editTarget = null, syncing = false;
     let currentBlob = null, currentFilename = 'laporan-kas.png';
 
     const $ = id => document.getElementById(id);
@@ -92,24 +97,32 @@
       p.textContent = t;
       p.hidden = false;
       clearTimeout(p.t);
-      p.t = setTimeout(() => { p.hidden = true; }, 3200);
+      p.t = setTimeout(() => { p.hidden = true; }, 3000);
+    }
+
+    function saveCache() {
+      try { if (D) localStorage.setItem(CACHE_KEY, JSON.stringify({ data: D })); } catch (_) {}
+    }
+
+    function loadCache() {
+      try { const raw = localStorage.getItem(CACHE_KEY); return raw ? JSON.parse(raw).data : null; } catch (_) { return null; }
     }
 
     async function api(action, extra = {}, silent = false) {
-      if (!silent) document.querySelectorAll('button').forEach(b => { b.disabled = true; });
+      if (!silent) syncing = true;
       try {
         const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ pin, action, ...extra }) });
         const r = await res.json();
         if (!r.ok) throw new Error(r.error);
         D = r.data;
-        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ data: D })); } catch (_) {}
+        saveCache();
         document.title = D.masjid || 'Kas Masjid';
         return true;
       } catch (e) {
-        if (!silent) pesan(e.message === 'Failed to fetch' ? 'Tidak tersambung. Cek internet / URL /exec.' : e.message);
+        if (!silent) pesan(e.message === 'Failed to fetch' ? 'Gagal terhubung. Cek internet / URL /exec.' : e.message);
         return false;
       } finally {
-        if (!silent) document.querySelectorAll('button').forEach(b => { b.disabled = false; });
+        if (!silent) syncing = false;
       }
     }
 
@@ -123,19 +136,27 @@
           <input id="p" type="password" inputmode="numeric" placeholder="•••••">
           <br><br>
           <button id="m">Masuk</button>
-          <span class="hint">Data tersimpan aman di Google Sheet Anda.</span>
+          <span class="hint">Masuk instan menggunakan cache lokal & sinkron otomatis dengan Google Sheet.</span>
         </div>
       </div>`;
 
       const masuk = async () => {
         pin = $('p').value.trim();
         if (!pin) return pesan('Masukkan PIN dulu.');
-        $('m').textContent = 'Membuka...';
-        if (await api('data')) {
+        const cached = loadCache();
+        if (cached) {
+          D = cached;
           tab = 'Beranda';
           tampil();
+          pesan('Menyinkronkan data terbaru...');
+          const ok = await api('data', {}, true);
+          if (ok) tampil();
+          else { kunci(); pesan('PIN salah atau koneksi gagal.'); }
         } else {
-          $('m').textContent = 'Masuk';
+          $('m').textContent = 'Membuka...';
+          $('m').disabled = true;
+          if (await api('data')) { tab = 'Beranda'; tampil(); }
+          else { $('m').textContent = 'Masuk'; $('m').disabled = false; }
         }
       };
       $('m').onclick = masuk;
@@ -162,14 +183,14 @@
 
     function Beranda() {
       const warnHtml = (D.peringatan && D.peringatan.length)
-        ? `<div class="warn">Perhatian: ${esc(D.peringatan.join(', '))}</div>`
-        : '';
-      const terakhir = (D.riwayat || []).slice(0, 5);
+        ? `<div class="warn">Perhatian: ${esc(D.peringatan.join(', '))}</div>` : '';
+      const terakhir = (D.riwayat || []).slice(0, 6);
       $('app').innerHTML = `<div class="view">
         <header>
           <div class="sub">${esc(D.masjid)}</div>
           <b>${rp(D.total)}</b>
           <div class="sub">Tunai ${rp(D.tunai)} • Bank ${rp(D.bank)}</div>
+          ${syncing ? '<div class="sync">Menyinkronkan ke Sheet...</div>' : ''}
         </header>
         ${warnHtml}
         <div class="grid2">
@@ -179,23 +200,24 @@
 
         <div class="card">
           <h3>Kantong / Pos Dana</h3>
+          <span class="hint" style="margin-bottom:6px">Pembagian saldo berdasarkan peruntukan anggaran.</span>
           ${(D.pos || []).map(p => `<div class="item"><span>${esc(p.nama)}</span><b class="${p.saldo < 0 ? 'minus' : ''}">${rp(p.saldo)}</b></div>`).join('') || '<p class="hint">Belum ada pos dana. Tambah di menu Anggaran.</p>'}
         </div>
 
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center">
             <h3 style="margin:0">Transaksi Terakhir</h3>
-            <button class="mini sec" id="lihat-semua" style="width:auto">Semua</button>
+            <button class="mini sec" id="lihat-semua" style="width:auto">Lihat Semua</button>
           </div>
           ${terakhir.map(r => `<div class="item">
             <span>${esc(r.kategori)}<small>${r.tanggal.split('-').reverse().join('/')} • ${esc(r.cara)}${r.pos ? ' • ' + esc(r.pos) : ''}${r.ket ? ' — ' + esc(r.ket) : ''}</small></span>
             <b class="${r.jenis === 'Keluar' ? 'minus' : 'plus'}">${r.jenis === 'Keluar' ? '-' : '+'}${rp(r.jumlah)}</b>
-          </div>`).join('') || '<p class="hint">Belum ada transaksi.</p>'}
+          </div>`).join('') || '<p class="hint">Belum ada transaksi tercatat.</p>'}
         </div>
 
         <div class="row">
           <button id="kartu-wa" class="gold">Buat Kartu Laporan</button>
-          <button id="u" class="sec">Muat ulang</button>
+          <button id="u" class="sec">Muat Ulang</button>
         </div>
       </div>`;
 
@@ -209,13 +231,12 @@
       const n = new Date(), hari = new Date(n - n.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
       const isEdit = Boolean(editTarget);
 
-      const saranKat = [...new Set([
-        'Infaq Jumat', 'Infaq Kotak Amal', 'Donasi Pembangunan', 'Santunan Yatim',
-        'Listrik & Air', 'Kebersihan & Marbot', 'Konsumsi Kajian', 'Setor Tunai ke Bank',
-        ...(D.kategori || []).map(k => k.nama)
-      ])];
-      const saranPos = [...new Set((D.pos || []).map(p => p.nama))];
-      const tombol = (arr, v, a) => `<div class="row">${arr.map(x => `<button type="button" data-${a}="${x}" class="${x === v ? 'on' : ''}">${x}</button>`).join('')}</div>`;
+      const defaultKat = {
+        Masuk: ['Infaq Jumat', 'Infaq Kotak Amal', 'Donasi Pembangunan', 'Zakat / Fidyah'],
+        Keluar: ['Listrik & Air', 'Kebersihan & Marbot', 'Konsumsi Kajian', 'Perawatan Masjid'],
+        Pindah: ['Setor Tunai ke Bank', 'Tarik Bank ke Tunai']
+      };
+      const defaultPos = ['Operasional Masjid', 'Pembangunan & Renovasi', 'Sosial & Yatim', 'Zakat / Infaq Terikat'];
 
       const valKat = isEdit ? editTarget.kategori : '';
       const valJml = isEdit ? Number(editTarget.jumlah).toLocaleString('id-ID') : '';
@@ -225,19 +246,24 @@
       const jenisAktif = isEdit ? (['Setor', 'Tarik'].includes(editTarget.jenis) ? 'Pindah' : editTarget.jenis) : jenis;
       const caraAktif = isEdit ? editTarget.cara : cara;
 
+      const listPos = [...new Set([...(D.pos || []).map(p => p.nama), ...defaultPos])];
+      const listKat = [...new Set([...(defaultKat[jenisAktif] || []), ...(D.kategori || []).map(k => k.nama)])];
+      const tombol = (arr, v, a) => `<div class="row">${arr.map(x => `<button type="button" data-${a}="${x}" class="${x === v ? 'on' : ''}">${x}</button>`).join('')}</div>`;
+
       $('app').innerHTML = `<div class="view">
         <h2>${isEdit ? 'Edit Transaksi' : 'Catat Transaksi'}</h2>
         <div class="card">
           ${tombol(['Masuk', 'Keluar', 'Pindah'], jenisAktif, 'j')}
 
           <label for="k">Jenis / Nama Transaksi</label>
-          <input id="k" list="daftar-kat" value="${esc(valKat)}" placeholder="Contoh: Infaq Jumat, Listrik">
-          <datalist id="daftar-kat">${saranKat.map(x => `<option value="${esc(x)}">`).join('')}</datalist>
+          <div class="guide">Uang ini masuk dari mana atau dipakai untuk bayar apa? (Pilih tombol cepat di bawah atau ketik bebas).</div>
+          <div class="chips" id="chip-kat">${listKat.slice(0, 8).map(x => `<button type="button" class="chip ${x === valKat ? 'on' : ''}" data-pick-kat="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+          <input id="k" value="${esc(valKat)}" placeholder="Ketik jenis transaksi...">
 
           <label for="pos">Kantong / Pos Dana (opsional)</label>
-          <input id="pos" list="daftar-pos" value="${esc(valPos)}" placeholder="Pilih atau ketik pos baru">
-          <datalist id="daftar-pos">${saranPos.map(x => `<option value="${esc(x)}">`).join('')}</datalist>
-          <span class="hint">Mengelompokkan saldo agar dana terikat tidak tercampur. Atur daftarnya di menu Anggaran.</span>
+          <div class="guide">Masuk/keluar dari kantong anggaran mana? Supaya dana Pembangunan/Yatim tidak tercampur kas harian.</div>
+          <div class="chips" id="chip-pos">${listPos.slice(0, 8).map(x => `<button type="button" class="chip ${x === valPos ? 'on' : ''}" data-pick-pos="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+          <input id="pos" value="${esc(valPos)}" placeholder="Kosongkan jika umum, atau ketik pos baru...">
 
           <label for="j">Jumlah (Rp)</label>
           <input id="j" inputmode="numeric" value="${esc(valJml)}" placeholder="0">
@@ -248,8 +274,8 @@
           <label for="t">Tanggal</label>
           <input id="t" type="date" value="${esc(valTgl)}">
 
-          <label for="x">Keterangan</label>
-          <input id="x" maxlength="120" value="${esc(valKet)}" placeholder="Misal: Hamba Allah / Nomor nota">
+          <label for="x">Keterangan Tambahan</label>
+          <input id="x" maxlength="120" value="${esc(valKet)}" placeholder="Misal: Hamba Allah / Nomor nota / Keperluan detail">
 
           <br><br>
           <button id="s">${isEdit ? 'Simpan Perubahan' : 'Simpan Transaksi'}</button>
@@ -257,11 +283,25 @@
         </div>
       </div>`;
 
-      $('k').onchange = () => {
-        if ($('pos').value.trim()) return;
-        const ketemu = (D.kategori || []).find(x => x.nama.toLowerCase() === $('k').value.trim().toLowerCase());
-        if (ketemu && ketemu.pos) $('pos').value = ketemu.pos;
-      };
+      document.querySelectorAll('[data-pick-kat]').forEach(b => {
+        b.onclick = () => {
+          $('k').value = b.dataset.pickKat;
+          document.querySelectorAll('[data-pick-kat]').forEach(x => x.classList.toggle('on', x === b));
+          const k = (D.kategori || []).find(item => item.nama.toLowerCase() === $('k').value.toLowerCase());
+          if (k && k.pos && !$('pos').value.trim()) {
+            $('pos').value = k.pos;
+            document.querySelectorAll('[data-pick-pos]').forEach(px => px.classList.toggle('on', px.dataset.pickPos === k.pos));
+          }
+        };
+      });
+
+      document.querySelectorAll('[data-pick-pos]').forEach(b => {
+        b.onclick = () => {
+          const val = b.dataset.pickPos;
+          $('pos').value = ($('pos').value === val) ? '' : val;
+          document.querySelectorAll('[data-pick-pos]').forEach(x => x.classList.toggle('on', x.dataset.pickPos === $('pos').value));
+        };
+      });
 
       $('j').oninput = e => {
         const v = e.target.value.replace(/\D/g, '');
@@ -270,10 +310,18 @@
 
       let curJenis = jenisAktif, curCara = caraAktif;
       document.querySelectorAll('[data-j]').forEach(b => {
-        b.onclick = () => { curJenis = b.dataset.j; if (!isEdit) jenis = curJenis; document.querySelectorAll('[data-j]').forEach(x => x.classList.toggle('on', x === b)); };
+        b.onclick = () => {
+          curJenis = b.dataset.j;
+          if (!isEdit) jenis = curJenis;
+          Catat();
+        };
       });
       document.querySelectorAll('[data-c]').forEach(b => {
-        b.onclick = () => { curCara = b.dataset.c; if (!isEdit) cara = curCara; document.querySelectorAll('[data-c]').forEach(x => x.classList.toggle('on', x === b)); };
+        b.onclick = () => {
+          curCara = b.dataset.c;
+          if (!isEdit) cara = curCara;
+          document.querySelectorAll('[data-c]').forEach(x => x.classList.toggle('on', x === b));
+        };
       });
 
       if (isEdit) $('batal').onclick = () => { editTarget = null; tab = 'Riwayat'; tampil(); };
@@ -289,19 +337,31 @@
         if (!kat) return pesan('Isi jenis/nama transaksinya dulu.');
         if (!jumlah) return pesan('Isi jumlahnya dulu.');
 
-        $('s').textContent = 'Menyimpan...';
-        const ok = isEdit
-          ? await api('edit', { baris: editTarget.baris, kategori: kat, jenis: jenisKirim, pos, jumlah, cara: curCara, tanggal, ket })
-          : await api('tambah', { id: idBaru, kategori: kat, jenis: jenisKirim, pos, jumlah, cara: curCara, tanggal, ket });
+        // Optimistic update: langsung tampil di Beranda & Riwayat + reset form ke 0
+        const payload = isEdit
+          ? { baris: editTarget.baris, kategori: kat, jenis: jenisKirim, pos, jumlah, cara: curCara, tanggal, ket }
+          : { id: idBaru, kategori: kat, jenis: jenisKirim, pos, jumlah, cara: curCara, tanggal, ket };
 
+        if (!isEdit) {
+          const newItem = { baris: Date.now(), tanggal, kategori: kat, jumlah, jenis: jenisKirim, pos, cara: curCara, ket };
+          D.riwayat = [newItem, ...(D.riwayat || [])];
+          if (jenisKirim === 'Masuk') { D.total += jumlah; D.masuk += jumlah; if (curCara === 'Bank') D.bank += jumlah; else D.tunai += jumlah; }
+          else if (jenisKirim === 'Keluar') { D.total -= jumlah; D.keluar += jumlah; if (curCara === 'Bank') D.bank -= jumlah; else D.tunai -= jumlah; }
+          saveCache();
+        }
+
+        idBaru = Date.now();
+        editTarget = null;
+        tab = 'Beranda';
+        tampil();
+        pesan('Tersimpan ✔ (menyinkronkan ke Sheet...)');
+
+        const ok = await api(isEdit ? 'edit' : 'tambah', payload, true);
         if (ok) {
-          idBaru = Date.now();
-          editTarget = null;
-          tab = 'Beranda';
-          tampil();
-          pesan(isEdit ? 'Transaksi diperbarui ✔' : 'Transaksi tersimpan ✔');
+          if (tab === 'Beranda' || tab === 'Riwayat') tampil();
+          pesan('Tersinkron ke Google Sheet ✔');
         } else {
-          $('s').textContent = isEdit ? 'Simpan Perubahan' : 'Simpan Transaksi';
+          pesan('Gagal sinkron ke Sheet. Cek koneksi lalu Muat Ulang.');
         }
       };
     }
@@ -324,7 +384,6 @@
           <br><br>
           <button type="button" id="csv" class="sec">Unduh Excel / CSV</button>
         </div>
-
         <div class="card">
           ${rows.map(r => {
             const aksi = D.role === 'bendahara'
@@ -346,7 +405,6 @@
 
       document.querySelectorAll('[data-f]').forEach(b => { b.onclick = () => { filterJenis = b.dataset.f; Riwayat(); }; });
       $('cari').oninput = e => { cari = e.target.value; Riwayat(); };
-
       $('csv').onclick = () => {
         const header = ['Tanggal', 'Jenis', 'Kategori', 'Pos', 'Cara', 'Jumlah', 'Keterangan'];
         const lines = [header.join(',')].concat(rows.map(r =>
@@ -357,7 +415,6 @@
         a.download = `kas-${new Date().toISOString().slice(0, 10)}.csv`;
         a.click();
       };
-
       document.querySelectorAll('[data-kuitansi]').forEach(b => {
         b.onclick = () => {
           const r = (D.riwayat || []).find(x => x.baris === Number(b.dataset.kuitansi));
@@ -407,14 +464,12 @@
         const v = e.target.value.replace(/\D/g, '');
         e.target.value = v ? Number(v).toLocaleString('id-ID') : '';
       };
-
       $('simpan-pos').onclick = async () => {
         const nama = $('pn').value.trim();
         const saldoAwal = Number($('ps').value.replace(/\D/g, '')) || 0;
         if (!nama) return pesan('Isi nama pos dananya dulu.');
         if (await api('simpanPos', { nama, saldoAwal })) { Anggaran(); pesan('Pos dana disimpan ✔'); }
       };
-
       document.querySelectorAll('[data-hpos]').forEach(b => {
         b.onclick = async () => {
           if (confirm('Hapus pos dana ini?') && await api('hapusPos', { baris: Number(b.dataset.hpos) })) {
@@ -448,7 +503,6 @@
         const v = e.target.value.replace(/\D/g, '');
         e.target.value = v ? Number(v).toLocaleString('id-ID') : '';
       };
-
       $('simpan-atur').onclick = async () => {
         const payload = {
           masjid: $('set-masjid').value.trim(),
@@ -462,11 +516,9 @@
           pesan('Pengaturan tersimpan ✔');
         }
       };
-
       $('logout-btn').onclick = kunci;
     }
 
-    // Pembuat Kartu Laporan / Kuitansi PNG via Canvas
     function tampilModalCanvas(canvas, title, filename) {
       currentFilename = filename;
       canvas.toBlob(blob => {
@@ -481,38 +533,27 @@
       const c = document.createElement('canvas');
       c.width = 720; c.height = 860;
       const ctx = c.getContext('2d');
-
       ctx.fillStyle = '#F2F6F4'; ctx.fillRect(0, 0, c.width, c.height);
       ctx.fillStyle = '#0F4C3A'; ctx.fillRect(0, 0, c.width, 220);
       ctx.fillStyle = '#C9A227'; ctx.fillRect(0, 220, c.width, 10);
-
       ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center';
       ctx.font = 'bold 30px Arial'; ctx.fillText('LAPORAN KAS MASJID', 360, 68);
       ctx.font = '24px Arial'; ctx.fillText(D.masjid, 360, 108);
       ctx.font = 'bold 54px Arial'; ctx.fillText(rp(D.total), 360, 178);
-
-      ctx.fillStyle = '#16221E'; ctx.textAlign = 'left';
-      ctx.font = '20px Arial';
+      ctx.fillStyle = '#16221E'; ctx.textAlign = 'left'; ctx.font = '20px Arial';
       ctx.fillText('Per ' + new Date().toLocaleDateString('id-ID', { dateStyle: 'long' }), 48, 280);
-
       ctx.fillStyle = '#FFFFFF'; ctx.fillRect(40, 305, 640, 120);
       ctx.strokeStyle = '#D5E0DB'; ctx.lineWidth = 2; ctx.strokeRect(40, 305, 640, 120);
-
       ctx.fillStyle = '#067647'; ctx.font = 'bold 26px Arial'; ctx.fillText('Masuk Bulan Ini: ' + rp(D.masuk), 66, 355);
       ctx.fillStyle = '#B42318'; ctx.fillText('Keluar Bulan Ini: ' + rp(D.keluar), 66, 398);
-
       ctx.fillStyle = '#16221E'; ctx.font = 'bold 24px Arial'; ctx.fillText('Rincian Saldo', 48, 470);
-      ctx.font = '22px Arial';
-      let y = 510;
+      ctx.font = '22px Arial'; let y = 510;
       ctx.fillText('Tunai di Kas', 48, y); ctx.textAlign = 'right'; ctx.fillText(rp(D.tunai), 672, y); ctx.textAlign = 'left'; y += 36;
       ctx.fillText('Saldo Bank', 48, y); ctx.textAlign = 'right'; ctx.fillText(rp(D.bank), 672, y); ctx.textAlign = 'left'; y += 44;
-
-      ctx.font = 'bold 22px Arial'; ctx.fillText('Pos Dana', 48, y); y += 34;
-      ctx.font = '20px Arial';
+      ctx.font = 'bold 22px Arial'; ctx.fillText('Pos Dana', 48, y); y += 34; ctx.font = '20px Arial';
       (D.pos || []).slice(0, 7).forEach(p => {
         ctx.fillText(p.nama, 48, y); ctx.textAlign = 'right'; ctx.fillText(rp(p.saldo), 672, y); ctx.textAlign = 'left'; y += 32;
       });
-
       ctx.fillStyle = '#53645D'; ctx.textAlign = 'center'; ctx.font = '18px Arial';
       ctx.fillText('Laporan resmi • Transparan & Amanah', 360, 825);
       tampilModalCanvas(c, 'Kartu Laporan Kas', `laporan-kas-${new Date().toISOString().slice(0, 10)}.png`);
@@ -522,15 +563,12 @@
       const c = document.createElement('canvas');
       c.width = 720; c.height = 560;
       const ctx = c.getContext('2d');
-
       ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, c.width, c.height);
       ctx.fillStyle = '#0F4C3A'; ctx.fillRect(0, 0, c.width, 130);
       ctx.fillStyle = '#C9A227'; ctx.fillRect(0, 130, c.width, 8);
-
       ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center';
       ctx.font = 'bold 28px Arial'; ctx.fillText('KUITANSI TRANSAKSI', 360, 56);
       ctx.font = '22px Arial'; ctx.fillText(D.masjid, 360, 96);
-
       ctx.fillStyle = '#16221E'; ctx.textAlign = 'left';
       const rows = [
         ['Tanggal', r.tanggal.split('-').reverse().join('/')],
@@ -546,12 +584,10 @@
         ctx.font = '20px Arial'; ctx.fillStyle = '#16221E'; ctx.textAlign = 'right'; ctx.fillText(String(v).slice(0, 38), 672, y);
         ctx.textAlign = 'left'; y += 40;
       });
-
       ctx.fillStyle = '#F2F6F4'; ctx.fillRect(40, 440, 640, 72);
       ctx.fillStyle = r.jenis === 'Keluar' ? '#B42318' : '#067647';
       ctx.font = 'bold 34px Arial'; ctx.textAlign = 'center';
       ctx.fillText('TOTAL: ' + rp(r.jumlah), 360, 488);
-
       tampilModalCanvas(c, 'Kuitansi Transaksi', `kuitansi-${r.tanggal}-${r.baris}.png`);
     }
 
